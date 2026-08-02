@@ -1,0 +1,15 @@
+# Dependances
+node_modules/
+
+# Artefacts de build
+dist/
+
+# Sorties de test
+test-results/
+playwright-report/
+blob-report/
+.playwright/
+
+# Logs et fichiers temporaires
+*.log
+*.tmp
