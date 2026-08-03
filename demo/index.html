@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Demo du widget de feedback</title>
+    <style>
+        /* Styles volontairement agressifs : ils verifient que le Shadow DOM
+           isole bien le widget du CSS de la page hote. */
+        body {
+            font-family: Georgia, serif;
+            max-width: 720px;
+            margin: 40px auto;
+            padding: 0 20px;
+            line-height: 1.6;
+            background: #faf8f5;
+        }
+        button {
+            background: crimson !important;
+            color: yellow !important;
+            font-size: 24px !important;
+            border: 6px dashed green !important;
+            padding: 30px !important;
+        }
+        input, textarea {
+            border: 5px solid magenta !important;
+            background: #000 !important;
+            color: lime !important;
+        }
+        h2 { color: purple; }
+        .note { background: #fff; border-left: 4px solid #1f2937; padding: 12px 16px; }
+    </style>
+</head>
+<body>
+
+<h1>Demo du widget de feedback</h1>
+
+<p class="note">
+    Cette page applique volontairement des styles agressifs a
+    <code>button</code>, <code>input</code> et <code>textarea</code>.
+    Si le widget garde son apparence, l'isolation par Shadow DOM fonctionne.
+</p>
+
+<h2>Point d'entree de l'application hote</h2>
+
+<p>
+    Le bouton flottant est en bas a droite. Ce bouton-ci utilise l'API programmatique :
+</p>
+
+<button type="button" onclick="Feedback.open()">Ouvrir depuis l'application</button>
+
+<p>
+    <button type="button" onclick="Feedback.identify('utilisateur-demo-42')">
+        Associer une reference utilisateur
+    </button>
+</p>
+
+<script src="../src/w.js"
+        data-app="application-de-demo"
+        data-key="pk_test123"
+        data-version="1.4.2"
+        data-endpoint="http://localhost:8080"></script>
+
+</body>
+</html>

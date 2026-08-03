@@ -1,0 +1,28 @@
+{
+  "name": "@jeangarf/feedback-widget",
+  "version": "0.1.0",
+  "description": "Widget web de collecte de feedback utilisateur, isole en Shadow DOM",
+  "main": "src/w.js",
+  "files": [
+    "src/w.js",
+    "dist/w.js",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "esbuild src/w.js --minify --outfile=dist/w.js",
+    "test": "playwright test",
+    "test:install": "playwright install chromium"
+  },
+  "keywords": [
+    "feedback",
+    "widget",
+    "shadow-dom",
+    "web-component"
+  ],
+  "license": "MIT",
+  "private": false,
+  "devDependencies": {
+    "@playwright/test": "^1.50.0",
+    "esbuild": "^0.25.0"
+  }
+}
