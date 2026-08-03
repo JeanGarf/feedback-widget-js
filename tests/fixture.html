@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8" />
+    <title>Fixture de test du widget</title>
+    <style>
+        /* Styles agressifs de la page hote : ils ne doivent pas franchir le Shadow DOM */
+        button {
+            background: rgb(220, 20, 60) !important;
+            font-size: 40px !important;
+        }
+        input, textarea {
+            background: rgb(0, 0, 0) !important;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Fixture</h1>
+
+<button id="hote" type="button">Bouton de la page hote</button>
+
+<script src="/src/w.js"
+        data-app="application-de-test"
+        data-key="pk_live_test"
+        data-version="9.9.9"
+        data-endpoint="https://service-de-test.local"></script>
+
+</body>
+</html>
