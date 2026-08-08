@@ -101,8 +101,9 @@ CHROMIUM_PATH=/chemin/vers/chromium npm test
 ### Démo manuelle
 
 `demo/index.html` installe le widget dans une page aux styles volontairement agressifs.
-Elle pointe vers `http://localhost:8080` — lancer `feedback-service` en local pour un
-aller-retour complet.
+Elle pointe vers l'instance Cloud Run de `feedback-service` — remplacer `pk_test123` par
+une vraie clé `pk_live_...` (cf. son README, section "Enregistrer une application cliente")
+pour un aller-retour complet.
 
 ## Distribution
 
