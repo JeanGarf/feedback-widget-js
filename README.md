@@ -108,5 +108,20 @@ pour un aller-retour complet.
 ## Distribution
 
 `src/w.js` est directement servable : c'est du JavaScript sans étape de compilation,
-ce qui permet une distribution par jsDelivr depuis ce dépôt. `dist/w.js` n'est
-qu'une version minifiée, régénérable par `npm run build`, et n'est pas versionnée.
+ce qui permet une distribution par jsDelivr depuis ce dépôt, sans hébergement dédié.
+`dist/w.js` n'est qu'une version minifiée, régénérable par `npm run build`, et n'est
+pas versionnée.
+
+Pour une installation cliente, préférer un tag Git plutôt que `@main` :
+
+```html
+<script src="https://cdn.jsdelivr.net/gh/JeanGarf/feedback-widget-js@v0.1.0/src/w.js"
+        data-app="mon-app"
+        data-key="pk_live_xxx"></script>
+```
+
+`@main` est re-résolu régulièrement par jsDelivr : un push cassant impacterait aussitôt
+tous les sites clients. Un tag est en revanche mis en cache indéfiniment par le CDN, ce
+qui garantit à la fois la stabilité des sites déjà installés et des temps de réponse
+optimaux. Chaque publication d'une nouvelle version doit donc être accompagnée d'un tag
+Git (`git tag vX.Y.Z` sur `main`, correspondant à la `version` de `package.json`).
