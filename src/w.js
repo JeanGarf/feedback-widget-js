@@ -451,6 +451,11 @@
             "  background: #1f2937; color: #fff; font-size: 14px; font-weight: 600; }",
             ".submit:disabled { opacity: .6; cursor: progress; }",
 
+            ".spinner { display: inline-block; width: 13px; height: 13px; margin-right: 8px;",
+            "  vertical-align: -2px; border: 2px solid rgba(255,255,255,.4); border-top-color: #fff;",
+            "  border-radius: 50%; animation: fw-spin .7s linear infinite; }",
+            "@keyframes fw-spin { to { transform: rotate(360deg); } }",
+
             ".status { margin: 0 0 12px; padding: 10px 12px; border-radius: 8px; font-size: 13px; }",
             ".status.error { background: #fee2e2; color: #991b1b; }",
             ".status.success { background: #dcfce7; color: #166534; }",
@@ -498,7 +503,9 @@
             "    </div>",
 
             "    <div class='actions'>",
-            "      <button class='submit' type='button'>Envoyer</button>",
+            "      <button class='submit' type='button'>",
+            "        <span class='spinner hidden'></span><span class='submit-label'>Envoyer</span>",
+            "      </button>",
             "    </div>",
 
             "  </div>",
@@ -808,14 +815,21 @@
         /**
          * Reflete l'envoi en cours sur le bouton.
          *
+         * Le service peut mettre plusieurs secondes a repondre lorsqu'il redemarre
+         * apres une periode d'inactivite : le spinner anime evite que ce delai soit
+         * percu comme un blocage.
+         *
          * @param {boolean} sending true pendant l'envoi
          */
         setSending(sending) {
 
             var submit = this.query(".submit");
+            var spinner = this.query(".spinner");
+            var label = this.query(".submit-label");
 
             submit.disabled = sending;
-            submit.textContent = sending ? "Envoi..." : "Envoyer";
+            spinner.classList.toggle("hidden", !sending);
+            label.textContent = sending ? "Envoi..." : "Envoyer";
         }
 
         /**
