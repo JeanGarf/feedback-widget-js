@@ -101,9 +101,11 @@ CHROMIUM_PATH=/chemin/vers/chromium npm test
 ### Démo manuelle
 
 `demo/index.html` installe le widget dans une page aux styles volontairement agressifs.
-Elle pointe vers l'instance Cloud Run de `feedback-service` — remplacer `pk_test123` par
-une vraie clé `pk_live_...` (cf. son README, section "Enregistrer une application cliente")
-pour un aller-retour complet.
+Elle pointe vers l'instance Cloud Run de `feedback-service` avec la clé publique de
+l'application `feedback-widget-js-demo` : l'aller-retour complet fonctionne sans rien
+modifier. Cette clé est versionnée ici sans précaution particulière, comme n'importe
+quelle clé `pk_` — elle est destinée à vivre dans le HTML de pages publiques, n'ouvre
+que la soumission, et aucune route de lecture ne lui répond.
 
 ## Distribution
 
