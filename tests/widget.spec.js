@@ -296,6 +296,26 @@ test.describe("Soumission", function () {
         expect(called).toBe(false);
     });
 
+    test("un sujet vide est envoye si une description est fournie", async function ({page}) {
+
+        // Le titre manquant est genere au triage cote feedback-service (SPEC.md §6.2), pas ici
+
+        const captured = [];
+
+        await stubAccepted(page, captured);
+        await page.goto(FIXTURE);
+
+        await widget(page).locator(".launcher").click();
+        await widget(page).locator("#fw-detail").fill("Un clic ne declenche rien.");
+        await widget(page).locator(".submit").click();
+
+        await expect(widget(page).locator(".status.success")).toBeVisible();
+
+        expect(captured).toHaveLength(1);
+        expect(captured[0].title).toBe("");
+        expect(captured[0].body).toBe("Un clic ne declenche rien.");
+    });
+
 });
 
 test.describe("Traitement des refus", function () {

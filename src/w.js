@@ -491,7 +491,7 @@
             "    </div>",
 
             "    <div class='field'>",
-            "      <label for='fw-subject'>Sujet</label>",
+            "      <label for='fw-subject'>Sujet (facultatif)</label>",
             "      <input id='fw-subject' type='text' maxlength='" + MAX_TITLE_LENGTH + "'",
             "             placeholder='Resumez en quelques mots' />",
             "    </div>",
@@ -745,20 +745,23 @@
 
             var widget = this;
             var title = this.query("#fw-subject").value.trim();
+            var detail = this.query("#fw-detail").value.trim();
 
-            if (title.length === 0) {
-                // Le sujet est vide
+            if (title.length === 0 && detail.length === 0) {
+                // Ni sujet ni description : rien a envoyer, rien dont un titre pourrait etre derive
 
                 // On arrete avant l'envoi : le service le refuserait de toute facon
 
-                this.showStatus("error", "Merci d'indiquer un sujet.");
+                this.showStatus("error", "Merci de decrire le probleme.");
                 this.query("#fw-subject").focus();
 
             } else {
-                // Le sujet est renseigne
+                // Le sujet et/ou la description sont renseignes
 
                 // On envoie, en signalant l'attente : le service peut mettre plusieurs
                 // secondes a repondre lorsqu'il redemarre apres une periode d'inactivite.
+                // Un sujet vide est envoye tel quel : le service y substitue lui-meme un
+                // titre a generer au triage (SPEC.md §6.2 de feedback-service).
 
                 this.setSending(true);
                 this.showStatus("pending", "Envoi en cours...");
@@ -766,7 +769,7 @@
                 submitFeedback({
                     type: this.selectedType,
                     title: title,
-                    body: this.query("#fw-detail").value.trim()
+                    body: detail
                 }).then(function () {
 
                     widget.onSendSucceeded();
