@@ -491,7 +491,7 @@
             "    </div>",
 
             "    <div class='field'>",
-            "      <label for='fw-subject'>Sujet (facultatif)</label>",
+            "      <label for='fw-subject'>Sujet (facultatif, genere par IA si vide)</label>",
             "      <input id='fw-subject' type='text' maxlength='" + MAX_TITLE_LENGTH + "'",
             "             placeholder='Resumez en quelques mots' />",
             "    </div>",
@@ -677,7 +677,9 @@
             this.lastFocused = document.activeElement;
 
             this.query(".backdrop").classList.remove("hidden");
-            this.query("#fw-subject").focus();
+
+            // Le sujet est facultatif (genere par IA au triage si vide) : le focus va aux details
+            this.query("#fw-detail").focus();
         }
 
         /**
@@ -753,7 +755,7 @@
                 // On arrete avant l'envoi : le service le refuserait de toute facon
 
                 this.showStatus("error", "Merci de decrire le probleme.");
-                this.query("#fw-subject").focus();
+                this.query("#fw-detail").focus();
 
             } else {
                 // Le sujet et/ou la description sont renseignes
